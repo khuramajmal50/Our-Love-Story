@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Khushwant ❤️ Mehak</title>
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  color:white;
+  padding-top:50px;
+  overflow:hidden;
+  background:url("https://picsum.photos/900/1600");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-color: rgba(0,0,0,0.5);
+  background-blend-mode: darken;
+}
+
+.page{display:none; animation:fade 1.2s;}
+.active{display:block;}
+@keyframes fade{from{opacity:0} to{opacity:1}}
+
+button{
+  padding:15px 30px;
+  font-size:20px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  background:#ff2e63;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1)}
+
+img{width:230px;border-radius:20px;margin:10px;box-shadow:0 0 20px white}
+
+/* floating hearts */
+.heart{position:absolute;animation:float 6s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+
+/* sparkles */
+.sparkle{position:absolute;animation:spark 3s linear infinite;}
+@keyframes spark{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+/* confetti */
+.confetti{
+ position:absolute;
+ width:8px;height:8px;
+ background:red;
+ animation:fall 4s linear infinite;
+}
+@keyframes fall{
+ 0%{transform:translateY(-10vh) rotate(0)}
+ 100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* fireworks */
+.firework{
+ position:absolute;
+ font-size:30px;
+ animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+ 0%{transform:scale(0);opacity:1}
+ 100%{transform:scale(3);opacity:0}
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b7c1c8f0f.mp3">
+</audio>
+
+<!-- PAGES -->
+<div id="p1" class="page active">
+<h1>Khushwant ❤️ Mehak</h1>
+<h2>Do You Love Me?</h2>
+<button onclick="next(2)">YES</button>
+<button onclick="alert('Think again 😜')">NO</button>
+</div>
+
+<div id="p2" class="page">
+<h2>How Much You Love Me?</h2>
+<button onclick="wrong()">Limited</button>
+<button onclick="next(3)">Unlimited</button>
+</div>
+
+<div id="p3" class="page">
+<h2>Our First Meet 💕</h2>
+<p>Jab tumhein dekha ❤️ duniya khoobsurat ho gayi</p>
+<button onclick="next(4)">Next ➜</button>
+</div>
+
+<div id="p4" class="page">
+<h2>Why I Love You ❤️</h2>
+<p>Tumhari smile 😊 Tumhari care 💕 Tumhara gussa 😜</p>
+<button onclick="next(5)">Next ➜</button>
+</div>
+
+<div id="p5" class="page">
+<h2>My Promise 🤝</h2>
+<p>Zindagi bhar tumhara saath dunga ❤️</p>
+<button onclick="next(6)">Next ➜</button>
+</div>
+
+<div id="p6" class="page">
+<h2>Love Quiz 💕</h2>
+<h3>Who loves more?</h3>
+<button onclick="wrong()">You</button>
+<button onclick="correct()">Me</button>
+<h3>Our love is?</h3>
+<button onclick="wrong()">Normal</button>
+<button onclick="correct()">Unlimited</button>
+<button onclick="next(7)">Finish Quiz ➜</button>
+</div>
+
+<div id="p7" class="page">
+<h2>Will You Marry Me? 💍</h2>
+<button onclick="next(8)">YES</button>
+<button id="noBtn">NO</button>
+</div>
+
+<div id="p8" class="page">
+<h1>She Said YES ❤️🎉</h1>
+<p>I Love You Forever 🥰</p>
+<img src="https://picsum.photos/300?1">
+<img src="https://picsum.photos/300?2">
+<img src="https://picsum.photos/300?3">
+</div>
+
+<script>
+function next(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("p"+page).classList.add("active");
+ if(page==8){ startCelebration(); }
+}
+
+function correct(){alert("Correct 😍")}
+function wrong(){alert("Wrong 😜")}
+
+/* music start */
+let started=false;
+function startMusic(){
+ if(!started){
+  document.getElementById("music").play();
+  started=true;
+ }
+}
+
+/* NO button run */
+let no=document.getElementById("noBtn");
+no.onmouseover=function(){
+ this.style.position="absolute";
+ this.style.left=Math.random()*80+"%";
+ this.style.top=Math.random()*80+"%";
+}
+
+/* hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.innerHTML="❤️";
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},400);
+
+/* sparkles */
+setInterval(()=>{
+ let s=document.createElement("div");
+ s.innerHTML="✨";
+ s.className="sparkle";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),3000);
+},300);
+
+/* 🎉 CONFETTI + FIREWORKS */
+function startCelebration(){
+ setInterval(()=>{
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),4000);
+ },100);
+
+ setInterval(()=>{
+  let f=document.createElement("div");
+  f.innerHTML="🎆";
+  f.className="firework";
+  f.style.left=Math.random()*90+"vw";
+  f.style.top=Math.random()*80+"vh";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1000);
+ },800);
+}
+</script>
+
+</body>
+</html>
